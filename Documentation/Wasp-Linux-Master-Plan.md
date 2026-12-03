@@ -1,390 +1,408 @@
 # WASP LINUX
-## Documento Técnico Mestre
-**Versão:** 1.0  
-**Data:** Dezembro de 2026  
-**Status:** Planejamento  
-**Arquitetura:** x86-64
+## Master Technical Plan
+
+**Version:** 1.0  
+**Date:** December 2026  
+**Status:** Planned  
+**Architecture:** x86-64
 
 ---
 
-# 1. Visão geral
+# 1. Project Overview
 
-O Wasp Linux será uma distribuição Linux personalizada, desenvolvida com foco em:
+Wasp Linux is a custom Linux distribution designed with a focus on:
 
-- Desempenho.
-- Leveza.
-- Jogos.
-- Compatibilidade com computadores antigos.
-- Personalização.
-- Segurança.
-- Facilidade de utilização.
+- Performance.
+- Lightweight operation.
+- Gaming.
+- Older hardware compatibility.
+- Customization.
+- Security.
+- Ease of use.
 
-O objetivo mínimo de hardware é 4 GB de RAM, com suporte à arquitetura x86-64.
+The minimum target is 4 GB of RAM, with support for x86-64 systems.
 
-O projeto terá duas edições:
+The project will provide two editions.
 
 ### Wasp Performance
-- Foco em computadores modestos.
-- Menor consumo de RAM.
-- Menos serviços em segundo plano.
-- Interface otimizada.
-- Melhor aproveitamento do hardware disponível.
+
+Designed for older and resource-constrained computers.
+
+- Lower RAM consumption.
+- Reduced background processes.
+- Lightweight desktop configuration.
+- System responsiveness.
+- Efficient hardware utilization.
 
 ### Wasp Gaming
-- Foco em jogos.
-- Drivers adequados para GPUs.
-- Ferramentas de jogos.
-- Otimizações de desempenho.
-- Compatibilidade com tecnologias gráficas.
 
-As duas edições compartilharão a mesma base, evitando duplicação desnecessária.
+Designed for gaming and more capable hardware.
 
-# 2. Base do sistema
+- Gaming-oriented configurations.
+- Appropriate GPU drivers.
+- Gaming tools and utilities.
+- Graphics performance optimizations.
+- Compatibility technologies.
 
-- Estratégia de construção inspirada no Linux From Scratch (LFS).
-- Gerenciador de pacotes: Pacman.
-- Inicialização: systemd.
-- Bootloader: systemd-boot.
-- Sistemas de arquivos: EXT4 e Btrfs.
-- Arquitetura: x86-64.
-- Compilação de componentes a partir do código-fonte.
-- Kernel Linux oficial com patches e configurações mantidos pelo Wasp.
+Both editions will share the same core architecture and repositories whenever possible.
 
-O projeto utilizará componentes estáveis e atualizações cuidadosamente testadas.
+# 2. System Foundation
 
-# 3. Kernel e desempenho
+- Linux From Scratch (LFS)-inspired build strategy.
+- Package manager: Pacman.
+- Init system: systemd.
+- Boot manager: systemd-boot.
+- Filesystems: EXT4 and Btrfs.
+- Architecture: x86-64.
+- Source-based component compilation.
+- Official Linux kernel with Wasp-maintained patches and configurations.
 
-O Wasp Core terá:
+The system will prioritize stable components and carefully tested updates.
 
-- Configurações específicas para Performance e Gaming.
-- Scheduler original do Linux, com ajustes testados.
-- Gerenciamento inteligente de RAM.
-- Seleção adequada entre ZRAM e Zswap.
-- Gerenciamento adaptativo de CPU.
-- Detecção e configuração de GPUs NVIDIA, AMD e Intel.
-- Otimizações de armazenamento SSD, HDD e NVMe.
-- Inicialização inteligente de serviços.
-- Monitoramento térmico.
-- Otimizações de rede.
+# 3. Kernel and Performance
 
-As proteções térmicas do hardware e firmware nunca deverão ser desativadas.
+Wasp Core will provide:
 
-# 4. Gerenciamento de energia
+- Edition-specific kernel configurations.
+- Upstream Linux scheduler with tested optimizations.
+- Adaptive RAM management.
+- Intelligent ZRAM/Zswap selection.
+- Adaptive CPU management.
+- NVIDIA, AMD, and Intel GPU detection.
+- SSD, HDD, SATA, and NVMe optimizations.
+- Intelligent service initialization.
+- Thermal monitoring.
+- Network optimization.
 
-Sistema híbrido utilizando mecanismos nativos do Linux e ferramentas próprias.
+Hardware and firmware thermal protections must never be disabled.
 
-Aplicativo: Wasp Battery.
+# 4. Power Management
 
-Recursos:
-- Perfis Performance, Balanced e Power Saving.
-- Monitoramento de bateria.
-- Monitoramento de desgaste, quando disponível.
-- Estimativa de autonomia.
-- Otimização de notebooks.
-- Integração com KDE Power Management.
+A hybrid architecture combining native Linux power-management mechanisms with Wasp-specific interfaces.
+
+Main application: Wasp Battery.
+
+Features:
+- Performance, Balanced, and Power Saving profiles.
+- Battery monitoring.
+- Battery health monitoring when supported.
+- Battery life estimation.
+- Laptop optimization.
+- Display brightness management.
+- KDE Power Management integration.
 
 # 5. Wasp Desktop
 
-Ambiente baseado no KDE Plasma.
+Desktop environment based on KDE Plasma.
 
-Componentes:
-- Wayland como sessão padrão.
-- XWayland para compatibilidade com aplicativos antigos.
-- SDDM como gerenciador de login.
-- PipeWire para áudio.
-- NetworkManager para rede.
+Main components:
+- Wayland as the default session.
+- XWayland for legacy X11 applications.
+- SDDM as the display manager.
+- PipeWire for audio.
+- NetworkManager for networking.
 
-### Identidade visual
+### Visual Identity
 
-Cores oficiais:
-- Amarelo.
-- Dourado.
-- Preto.
-- Branco.
+Official colors:
+- Yellow.
+- Gold.
+- Black.
+- White.
 
-Logo: vespa estilizada em amarelo e preto, com asas brancas e um W integrado.
+Logo concept: a stylized yellow-and-black wasp with white wings and a prominent integrated letter W.
 
-### Personalização
+### Customization
 
-- Temas Dark e Light.
-- Painel inferior tradicional.
-- Dock opcional.
-- Transparências.
+- Dark and Light themes.
+- Traditional bottom panel.
+- Optional dock.
+- Transparency effects.
 - Widgets.
-- Efeitos visuais.
-- Editor de temas próprio.
-- Modos Minimalista, Moderno e Cinematográfico.
+- Desktop effects.
+- Custom theme editor.
+- Minimalist, Modern, and Cinematic visual modes.
 
-Componentes visuais próprios:
+Official desktop components:
 - Wasp Boot.
 - Wasp Login.
 - Wasp Lock.
 - Wasp Notifications.
 - Wasp Control Center.
 
-# 6. Aplicativos oficiais
+# 6. Official Applications
 
-| Aplicativo | Tecnologia ou base |
+| Application | Technology or Foundation |
 |---|---|
 | Wasp Files | Dolphin |
 | Wasp Terminal | Konsole |
-| Wasp Monitor | Aplicativo próprio |
-| Wasp Download | Aplicativo próprio |
-| Wasp Store | Base KDE Discover |
-| Wasp App Manager | Aplicativo próprio |
-| Wasp Recovery | Aplicativo próprio |
+| Wasp Monitor | Custom application |
+| Wasp Download | Custom application |
+| Wasp Store | KDE Discover foundation |
+| Wasp App Manager | Custom application |
+| Wasp Recovery | Custom application |
 | Wasp Print | CUPS + SANE |
 | Wasp Bluetooth | BlueZ + BlueDevil |
 | Wasp Camera | V4L2 + PipeWire |
 | Wasp Audio | PipeWire |
 | Wasp Network | NetworkManager |
-| Wasp Devices | Subsistemas Linux |
-| Wasp Cooling | Monitoramento nativo Linux |
+| Wasp Devices | Linux device subsystems |
+| Wasp Cooling | Native Linux hardware monitoring |
 
-### Aplicativos adicionais
+### Additional Applications
 
-- Firefox com configuração Wasp Secure.
+- Firefox with Wasp Secure configuration.
 - uBlock Origin.
-- Haruna.
+- Haruna media player.
 - LibreOffice.
 - Spectacle.
 - Kooha.
 - OBS Studio.
-- Micro.
-- Spotify opcional via Flatpak.
+- Micro text editor.
+- Spotify as an optional Flatpak application.
 
-O Wasp Terminal utilizará Fish como shell padrão.
+Wasp Terminal will use Fish as its default shell.
 
-# 7. Gerenciamento de pacotes
+# 7. Package Management
 
-O Wasp utilizará:
+Wasp Linux will support:
 
 - Pacman.
 - Flatpak.
 - AppImage.
 
-A loja oficial será chamada Wasp Store.
+The official application store will be called Wasp Store.
 
-O Wasp App Manager oferecerá:
-- Instalação e remoção.
-- Atualizações.
-- Gerenciamento de permissões.
-- Histórico.
-- Dependências.
-- Suporte aos três formatos de aplicativos.
+Wasp App Manager will provide:
 
-# 8. Repositórios
+- Application installation and removal.
+- Software updates.
+- Permission management.
+- Installation history.
+- Dependency management.
+- Support for all three package formats.
 
-A arquitetura combinará organização por finalidade e canais de lançamento.
+# 8. Repository Architecture
 
-### Repositórios por finalidade
+The repository architecture will combine purpose-based organization with release channels.
 
-- Wasp Core: componentes fundamentais.
-- Wasp Apps: aplicativos.
-- Wasp Drivers: drivers e firmware.
+### Official Repositories
 
-### Canais
+- Wasp Core: fundamental system components.
+- Wasp Apps: applications.
+- Wasp Drivers: drivers and firmware.
+
+### Release Channels
 
 - Stable.
 - Testing.
 
-As edições Performance e Gaming utilizarão perfis próprios de pacotes.
+Wasp Performance and Wasp Gaming will use edition-specific package profiles.
 
-### Segurança dos pacotes
+### Package Security
 
-Todos os pacotes dos repositórios oficiais deverão possuir assinaturas criptográficas.
+All packages in official repositories must have cryptographic signatures.
 
-O sistema deverá:
-- Verificar assinaturas.
-- Verificar integridade.
-- Proteger chaves confiáveis.
-- Rejeitar pacotes com assinaturas inválidas.
+The system must:
+- Verify package signatures.
+- Verify package integrity.
+- Protect trusted keys.
+- Reject packages with invalid signatures.
+- Prevent unauthorized package modifications.
 
-Essa proteção será obrigatória e não poderá ser silenciosamente desativada por perfis personalizados.
+These protections are mandatory and cannot be silently disabled through customization profiles.
 
-# 9. Atualizações
+# 9. System Updates
 
-O Wasp terá um gerenciador próprio de atualizações integrado ao Pacman.
+Wasp will provide its own update manager integrated with Pacman.
 
-Recursos:
-- Verificação automática.
-- Notificações.
-- Instalação controlada pelo usuário.
-- Histórico de atualizações.
-- Respeito aos canais Stable e Testing.
-- Nenhuma reinicialização inesperada.
+Features:
+- Automatic update checks.
+- User notifications.
+- User-controlled installation.
+- Update history.
+- Stable and Testing channel support.
+- No unexpected system reboots.
 
-# 10. Segurança e recuperação
+# 10. Security and Recovery
 
 ### Firewall
 
-Utilizar nftables como solução principal, com suporte IPv4 e IPv6.
+nftables will be the primary firewall framework, supporting IPv4 and IPv6.
 
 ### Wasp Recovery
 
-Ferramenta gráfica de recuperação com:
-- Snapshots Btrfs.
-- Restauração do sistema.
-- Reparo de inicialização.
-- Recuperação de pacotes.
-- Estratégia alternativa de backup e restauração para EXT4.
+A graphical recovery environment providing:
 
-# 11. Compatibilidade com Windows
+- Btrfs snapshots.
+- System restoration.
+- Boot repair.
+- Package recovery.
+- Alternative backup and restoration mechanisms for EXT4.
 
-O Wasp buscará a maior compatibilidade prática possível com aplicativos e jogos Windows.
+# 11. Windows Compatibility
 
-A camada de compatibilidade deverá utilizar:
+Wasp Linux aims to provide the highest practical compatibility with Windows applications and games.
+
+The compatibility layer will use:
 
 - Wine.
 - Proton.
 - DXVK.
 - VKD3D-Proton.
 
-Recursos planejados:
-- Detecção de aplicativos.
-- Seleção de versões adequadas.
-- Instalação de dependências.
-- Prefixos isolados.
-- Configurações por aplicativo.
-- Otimizações conforme o hardware.
-- Indicadores de compatibilidade.
+Planned features:
+- Automatic application detection.
+- Suitable compatibility version selection.
+- Dependency installation.
+- Isolated application prefixes.
+- Per-application configurations.
+- Hardware-aware optimizations.
+- Compatibility status indicators.
 
-Alguns jogos e aplicativos continuarão incompatíveis, especialmente quando dependerem de determinados sistemas anticheat, DRM ou drivers exclusivos do Windows.
+Universal compatibility cannot be guaranteed. Some applications and games may remain unsupported due to anti-cheat systems, DRM, proprietary drivers, or Windows-specific technologies.
 
-Máquinas virtuais poderão ser utilizadas como alternativa para alguns programas.
+Virtual machines may provide an alternative for certain applications.
 
 # 12. Wasp Build System (WBS)
 
-Sistema próprio de compilação e gerenciamento de construção do Wasp.
+WBS will be the official build system responsible for source compilation, dependency management, package creation, and reproducible builds.
 
-### Tecnologia
+### Technology Stack
 
-- Linguagem: Rust.
-- Licença: GPL-3.0.
+- Programming language: Rust.
+- License: GPL-3.0.
 - Interface: CLI + GUI.
 - API: REST + gRPC.
-- Banco local: SQLite.
-- PostgreSQL opcional para infraestrutura compartilhada.
+- Default local database: SQLite.
+- Optional shared infrastructure database: PostgreSQL.
 
-### Arquitetura
+### Architecture
 
-Núcleo modular com módulos de:
-- Compilação.
-- Dependências.
-- Cache.
-- Segurança.
-- Gerenciamento de pacotes.
-- API.
+A modular central core containing:
 
-### Recursos
+- Compilation module.
+- Dependency module.
+- Cache module.
+- Security module.
+- Package management module.
+- API module.
 
-- Compilação paralela inteligente.
-- Controle de uso de CPU e RAM.
-- Cache avançado.
-- Builds reproduzíveis.
-- Relatórios de erros.
-- Logs Basic, Detailed e Debug.
-- Testes automatizados.
-- Integração com Pacman.
+### Features
 
-### Plugins
+- Intelligent parallel compilation.
+- CPU and RAM resource management.
+- Advanced build cache.
+- Reproducible builds.
+- Error reporting.
+- Basic, Detailed, and Debug logging.
+- Automated testing.
+- Pacman integration.
 
-- Plugins oficiais integrados.
-- Plugins externos.
-- Plugins nativos em Rust.
-- Plugins WASM isolados.
-- SDK oficial.
-- Controle de permissões e sandbox.
+### Plugin System
 
-### Interface gráfica
+- Integrated official plugins.
+- External plugins.
+- Native Rust plugins.
+- Isolated WASM plugins.
+- Official SDK.
+- Permission management and sandboxing.
 
-Modo simples por padrão e modo avançado com:
-- Gráficos.
-- Processos de compilação.
-- Dependências.
-- Estatísticas.
-- Monitoramento.
+### Graphical Interface
 
-Documentação interativa integrada.
+Simple mode by default and advanced mode providing:
 
-# 13. VPN Wasp
+- Graphs.
+- Build process monitoring.
+- Dependency visualization.
+- Build statistics.
+- Resource monitoring.
 
-Proposta de serviço próprio baseado em WireGuard.
+Interactive documentation will be integrated into the application.
 
-Regiões inicialmente planejadas:
-- Brasil.
-- Estados Unidos.
-- Europa.
+# 13. Wasp VPN
 
-Plano gratuito proposto:
-- 50 GB mensais.
-- Renovação manual.
-- Notificações de consumo.
+Proposed proprietary VPN service based on WireGuard.
 
-Pacotes pagos propostos:
-- 25 GB: US$ 1,99.
-- 50 GB: US$ 5,50.
-- 100 GB: US$ 10,99.
+Initially planned server regions:
+- Brazil.
+- United States.
+- Europe.
 
-Validade dos pacotes pagos: 30 dias.
+### Proposed Free Plan
 
-Recursos:
-- Kill Switch configurável.
-- Seleção manual de servidores.
-- Seleção automática de servidor adequado.
-- Aplicativo próprio.
-- Integração com KDE.
+- 50 GB monthly allowance.
+- Manual renewal.
+- Usage notifications.
 
-**Observação:** esse serviço dependerá de infraestrutura, servidores, financiamento, auditorias de segurança, política de privacidade, sistema de pagamentos e suporte. Ainda não existe serviço operacional.
+### Proposed Paid Packages
 
-# 14. Personalização e identidade
+- 25 GB: US$1.99.
+- 50 GB: US$5.50.
+- 100 GB: US$10.99.
 
-O Wasp deverá oferecer personalização ampla sem comprometer o desempenho.
+Paid packages expire 30 days after purchase.
 
-A identidade visual utilizará:
-- Amarelo.
-- Dourado.
-- Preto.
-- Branco.
-- Logo oficial da vespa.
+### Features
 
-# 15. Estratégia de desenvolvimento
+- Configurable Kill Switch.
+- Manual server selection.
+- Automatic suitable server selection.
+- Dedicated application.
+- KDE system tray integration.
 
-O desenvolvimento está planejado para começar no Natal de 2026.
+**Important:** This service requires server infrastructure, funding, security audits, a privacy policy, billing infrastructure, and customer support. It is currently a proposal, not an operational service.
 
-### Fases propostas
+# 14. Customization and Branding
 
-1. Preparação do ambiente.
-2. Estruturação dos repositórios.
-3. Construção da base Wasp Core.
-4. Integração do Pacman.
-5. Kernel e configurações.
-6. Construção do Wasp Desktop.
-7. Desenvolvimento do WBS.
-8. Aplicativos próprios.
-9. Segurança e recuperação.
-10. Integração de jogos e compatibilidade.
-11. Testes de hardware.
-12. Geração das ISOs.
+Wasp Linux will provide extensive customization without compromising system performance.
 
-# 16. Regras do projeto
+The official visual identity will use:
 
-- Não sacrificar segurança em nome de desempenho.
-- Não prometer compatibilidade universal.
-- Não desativar proteções térmicas.
-- Testar atualizações antes de publicá-las.
-- Evitar serviços desnecessários.
-- Manter documentação.
-- Priorizar estabilidade.
-- Não confundir funcionalidades planejadas com implementadas.
+- Yellow.
+- Gold.
+- Black.
+- White.
 
-# 17. Estado atual
+The official logo will feature the stylized Wasp design.
 
-**Situação: PLANEJAMENTO.**
+# 15. Development Strategy
 
-Nenhuma das funcionalidades descritas neste documento deve ser considerada implementada apenas por estar especificada.
+Development is planned to begin around Christmas 2026.
 
-O documento será atualizado conforme decisões técnicas, desenvolvimento e testes forem realizados.
+### Proposed Development Phases
+
+1. Development environment preparation.
+2. Repository organization.
+3. Wasp Core foundation.
+4. Pacman integration.
+5. Kernel configuration and integration.
+6. Wasp Desktop development.
+7. WBS development.
+8. Official application development.
+9. Security and recovery integration.
+10. Gaming and compatibility integration.
+11. Hardware testing.
+12. ISO generation.
+
+# 16. Project Principles
+
+- Never sacrifice security for performance.
+- Never promise universal compatibility.
+- Never disable hardware thermal protections.
+- Test updates before publication.
+- Avoid unnecessary background services.
+- Maintain comprehensive documentation.
+- Prioritize stability.
+- Clearly distinguish planned features from implemented features.
+
+# 17. Current Project Status
+
+**STATUS: PLANNING**
+
+None of the features described in this document should be considered implemented merely because they are specified here.
+
+This document will evolve as architectural decisions are finalized, development progresses, and testing is completed.
 
 ---
 
